@@ -6,18 +6,30 @@
           <span class="logo-icon">⚡</span>
           <span class="logo-text">JobFinder<span class="logo-ai">AI</span></span>
         </div>
-        <nav class="nav">
-          <RouterLink to="/" class="nav-link">Jobs</RouterLink>
-          <RouterLink to="/companies" class="nav-link">Companies</RouterLink>
-          <RouterLink to="/salaries" class="nav-link">Salaries</RouterLink>
+        <nav class="nav" :class="{ open: menuOpen }">
+          <RouterLink to="/" class="nav-link" @click="menuOpen = false">Jobs</RouterLink>
+          <RouterLink to="/companies" class="nav-link" @click="menuOpen = false">Companies</RouterLink>
+          <RouterLink to="/salaries" class="nav-link" @click="menuOpen = false">Salaries</RouterLink>
         </nav>
         <button class="btn-post">Post a Job</button>
+        <button class="btn-burger" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </header>
 
     <RouterView />
   </div>
 </template>
+
+<script>
+export default {
+  name: 'App',
+  data() {
+    return { menuOpen: false }
+  }
+}
+</script>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -88,7 +100,43 @@ body {
 }
 .btn-post:hover { border-color: #3B82F6; color: #3B82F6; }
 
+.btn-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.btn-burger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #F8FAFC;
+  border-radius: 2px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.btn-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.btn-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 @media (max-width: 640px) {
-  .nav { display: none; }
+  .header .container { flex-wrap: wrap; }
+  .btn-post { order: 2; }
+  .btn-burger { display: flex; order: 3; }
+  .nav {
+    display: none;
+    order: 4;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 12px;
+  }
+  .nav.open { display: flex; }
+  .nav-link { padding: 10px 14px; }
 }
 </style>
